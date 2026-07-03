@@ -6,6 +6,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import ra.demo.coursemanagement.model.entity.Course;
+import ra.demo.coursemanagement.model.entity.CourseStatus;
 import ra.demo.coursemanagement.model.request.CourseCreateRequest;
 import ra.demo.coursemanagement.model.request.CourseUpdateRequest;
 import ra.demo.coursemanagement.model.response.ApiResponse;
@@ -28,8 +29,9 @@ public class CourseController {
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size,
             @RequestParam(required = false) String sortBy,
-            @RequestParam(defaultValue = "DESC") Sort.Direction direction) {
-        PageResponse<CourseResponse> data = courseService.getPagedCourses(page, size, sortBy, direction);
+            @RequestParam(defaultValue = "DESC") Sort.Direction direction,
+            @RequestParam(defaultValue = "ACTIVE") CourseStatus status) {
+        PageResponse<CourseResponse> data = courseService.getPagedCourses(page, size, sortBy, direction, status);
         return ResponseEntity.ok(new ApiResponse<>(true, "Lấy danh sách khóa học theo trang thành công", data));
     }
 

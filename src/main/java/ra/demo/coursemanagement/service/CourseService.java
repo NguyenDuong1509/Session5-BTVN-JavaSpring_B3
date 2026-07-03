@@ -59,14 +59,14 @@ public class CourseService {
         return courseRepository.save(existing);
     }
 
-    public PageResponse<CourseResponse> getPagedCourses(int page, int size, String sortBy, Sort.Direction direction) {
+    public PageResponse<CourseResponse> getPagedCourses(int page, int size, String sortBy, Sort.Direction direction, CourseStatus status) {
         int safePage = Math.max(page, 0);
         int safeSize = Math.max(size, 1);
         String effectiveSortBy = (sortBy == null || sortBy.isBlank()) ? "id" : sortBy;
         Sort sort = Sort.by(direction == null ? Sort.Direction.DESC : direction, effectiveSortBy);
         Pageable pageable = PageRequest.of(safePage, safeSize, sort);
 
-        return PageResponse.fromPage(courseRepository.findAll(pageable)
+        return PageResponse.fromPage(courseRepository.findAllByStatus(status, pageable)
                 .map(CourseResponse::fromEntity));
     }
 
